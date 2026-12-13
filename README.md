@@ -1,85 +1,52 @@
-# 🚨 Emergency Button
+# Emergency Button
 
-A TypeScript-based project designed to provide a simple and effective emergency alert system.
+React Native (Expo) app that sends your location as an emergency alert, finds the nearest responder, and warns you when you enter a danger zone.
 
----
+Bachelor's project (2022). This repo holds the mobile client only. The backend REST API it calls was a separate service and is not part of this repository.
 
-## 🛠️ Features
+## Features
 
-- **TypeScript**: Strongly typed and reliable codebase for maintainability.
-- **Real-Time Alerts**: Quickly notify others in case of an emergency.
-- **Customizable Settings**: Configure the system to match your specific needs.
+- **Accounts**: register and sign in with email and password or with Google, through Firebase Authentication.
+- **Emergency button**: pressing it starts a 3-second countdown that can be cancelled. When it runs out, the app sends an alert with the user's GPS location to the backend and confirms with a local notification.
+- **Location updates**: while signed in, the app sends the user's location to the backend so responders can be matched.
+- **Map**: shows the user's position and the danger zones from the backend as red circles, shows the distance to the nearest responder, and sends a notification when the user enters a danger zone.
+- **Respond tab**: a user acting as responder gets incoming alerts and can accept them.
+- Push notifications through Expo Notifications.
 
----
+## Tech stack
 
-## 📂 Project Structure
+Expo SDK 44, React Native 0.64, TypeScript, React Navigation (bottom tabs, stack), Firebase Authentication, `expo-auth-session` (Google sign-in), `expo-location`, `expo-notifications`, `react-native-maps`, `geolib`, `react-native-countdown-circle-timer`.
 
+## Getting started
+
+The app uses native modules (maps, notifications), so it runs in an Expo development build rather than Expo Go.
+
+```bash
+npm install
+npm run android    # expo run:android, builds and installs the dev client
+npm start          # expo start --dev-client
+npm run ios        # expo run:ios
 ```
-- src/
-  - components/    # Reusable components for the emergency button
-  - utils/         # Utility functions
-  - styles/        # Styling for the user interface
-- public/
-  - index.html     # Entry point for the application
-- package.json     # Dependencies and scripts
+
+`launchEmulator.bat` starts an Android emulator named `Pixel_4_API_30` on Windows.
+
+The Firebase project is configured in `firebaseConfig.ts` and `google-services.json`. The backend URL is hardcoded in the components. Both point to services from 2022, so a working setup needs your own Firebase project and a compatible backend.
+
+## Project layout
+
+```text
+App.tsx                         Auth context, sign-in flow and navigation root
+authentication.ts               Firebase sign-in helpers
+firebaseConfig.ts               Firebase app setup
+Components/
+  SignInPage.tsx, RegisterPage.tsx, GoogleLogin.tsx
+  EmergencyButton.tsx           Countdown and alert sending
+  MapViewComponent.tsx          Map, danger zones, nearest responder
+  Navigation/MainContainer.tsx  Bottom tabs and location updates
+  Navigation/Screens/           Emergency, map and responder screens
+assets/                         SVG icons as React components
 ```
 
----
+## Status
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js**: Ensure Node.js is installed on your system.
-- **Package Manager**: Use npm or yarn to manage dependencies.
-
-### Steps
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/MarwanSummakieh/Emergency-Button.git
-   cd Emergency-Button
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm start
-   ```
-
-4. Open your browser and navigate to [http://localhost:3000](http://localhost:3000).
-
----
-
-## 📦 Scripts
-
-- **`npm start`**: Runs the app in development mode.
-- **`npm test`**: Launches the test suite.
-- **`npm run build`**: Builds the app for production.
-
----
-
-## 🌐 Deployment
-
-1. Build the app:
-   ```bash
-   npm run build
-   ```
-
-2. Deploy the `build/` folder to your hosting provider.
-
----
-
-## 🤝 Contributions
-
-Contributions are welcome! Please fork the repository and submit a pull request with your changes.
-
----
-
-## 📜 License
-
-This project is licensed under the [MIT License](LICENSE). Feel free to use and modify it.
+Finished university project, no longer maintained. Built by a team of three; this repo was moved here from the project's team organization.
